@@ -1,0 +1,28 @@
+{
+  "name": "catalogo-brindes",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Site Catálogo de Brindes Corporativos com Integração API XBZ e Conversão WhatsApp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "sync": "node -e \"require('dotenv').config(); require('./services/xbzSync').syncXbzCatalog({ source: 'cli' }).then(r => { console.log(JSON.stringify(r, null, 2)); }).catch(e => { console.error(e); process.exit(1); })\"",
+    "pack:discloud": "powershell -ExecutionPolicy Bypass -File scripts/pack-discloud.ps1",
+    "license:create": "node scripts/generate-license.js",
+    "license:verify": "node scripts/generate-license.js --verify"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.0",
+    "node-cron": "^3.0.3",
+    "pdfkit": "0.15.0",
+    "svg-to-pdfkit": "^0.1.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

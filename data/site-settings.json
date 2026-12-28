@@ -1,0 +1,94 @@
+{
+  "storeName": "Gomes Gráfica",
+  "storeTagline": "Brindes Corporativos, Gráfica & Comunicação Visual",
+  "defaultTheme": "auto",
+  "showAnnouncementBar": true,
+  "announcementText": "Gomes Gráfica • Brindes Corporativos, Comunicação Visual e Kits Sob Medida com Orçamento Rápido no WhatsApp",
+  "showHero": true,
+  "heroKicker": "Vitrine Corporativa • Orçamento Sob Consulta",
+  "heroTitlePrefix": "Brindes e comunicação visual que",
+  "heroTitleHighlight": "fortalecem a sua marca",
+  "heroSubtitle": "Escolha entre milhares de opções do catálogo corporativo e nossa linha exclusiva de comunicação visual, gráfica e kits montados. Monte sua sacola e solicite orçamento em 1 clique.",
+  "footerDescription": "A Gomes Gráfica entrega soluções completas em brindes corporativos personalizados, comunicação visual, kits sob medida e impressos gráficos para eventos, feiras e campanhas.",
+  "businessHours": "Seg a Sex • 08h às 18h",
+  "cityRegion": "Envio e atendimento para todo o Brasil",
+  "instagramUrl": "",
+  "emailContact": "",
+  "showHomeBanner": true,
+  "homeBannerIntervalMs": 5000,
+  "homeBannerImages": [
+    {
+      "id": "banner-1",
+      "ativo": true,
+      "imagem": "/img/banners/banner-gomes-grafica-1920x600.jpg",
+      "alt": "Gomes Gráfica — Brindes e comunicação visual que fortalecem a sua marca",
+      "linkAcao": "secao:catalogo"
+    },
+    {
+      "id": "banner-2",
+      "ativo": true,
+      "imagem": "/img/banners/banner-caderno-ecologico-1920x600.jpg",
+      "alt": "Caderno Ecológico com Caneta — Gomes Gráfica",
+      "linkAcao": "busca:Caderno Ecológico"
+    }
+  ],
+  "showPromoCarousel": false,
+  "promoBanners": [
+    {
+      "id": "promo-1",
+      "ativo": true,
+      "tema": "royal",
+      "etiqueta": "COMUNICAÇÃO VISUAL",
+      "titulo": "Destaque sua marca em feiras, eventos e pontos de venda",
+      "descricao": "Wind banners, banners em lona 440g, adesivos com recorte eletrônico e placas ACM com produção ágil.",
+      "ctaTexto": "Ver Comunicação Visual",
+      "ctaAcao": "categoria:Comunicação Visual",
+      "imagem": ""
+    },
+    {
+      "id": "promo-2",
+      "ativo": true,
+      "tema": "purple",
+      "etiqueta": "KITS CORPORATIVOS",
+      "titulo": "Kits de Boas-Vindas e Onboarding montados sob medida",
+      "descricao": "Combine garrafas térmicas, cadernos, canetas e caixas rígidas personalizadas com a identidade da sua empresa.",
+      "ctaTexto": "Ver Kits Corporativos",
+      "ctaAcao": "categoria:Kits Corporativos",
+      "imagem": ""
+    },
+    {
+      "id": "promo-3",
+      "ativo": true,
+      "tema": "cyan",
+      "etiqueta": "ATENDIMENTO B2B",
+      "titulo": "Monte sua lista e baixe em PDF para aprovação interna",
+      "descricao": "Adicione quantos brindes quiser na sacola, escolha cores e quantidades e envie tudo organizado pelo WhatsApp.",
+      "ctaTexto": "Explorar Catálogo",
+      "ctaAcao": "origem:todos",
+      "imagem": ""
+    }
+  ],
+  "showFaq": true,
+  "faqItems": [
+    {
+      "pergunta": "Como devo enviar minha logo ou arte para personalização?",
+      "resposta": "Preferencialmente em arquivo vetorizado (PDF editável, AI, CDR ou EPS). Caso tenha apenas a imagem em PNG ou JPG em alta resolução, nossa equipe da Gomes Gráfica auxilia na conferência e adequação para a gravação."
+    },
+    {
+      "pergunta": "Vocês enviam uma amostra virtual antes da produção?",
+      "resposta": "Sim! Após a aprovação do orçamento, preparamos e enviamos o layout digital com a aplicação da sua marca no produto escolhido para você aprovar antes de iniciarmos a produção."
+    },
+    {
+      "pergunta": "Qual é o prazo médio de produção e entrega?",
+      "resposta": "Para comunicação visual (banners, wind banners, adesivos e placas), o prazo médio é de 2 a 5 dias úteis. Para brindes personalizados e kits corporativos, varia de 5 a 10 dias úteis conforme a tiragem e técnica de gravação."
+    },
+    {
+      "pergunta": "Existe pedido mínimo para solicitar orçamento?",
+      "resposta": "Itens de comunicação visual (como banners, placas e wind banners) podem ser produzidos a partir de 1 unidade. Já para brindes corporativos, trabalhamos com tiragens flexíveis conforme o modelo escolhido — consulte nossa equipe."
+    },
+    {
+      "pergunta": "Vocês atendem empresas com Nota Fiscal e enviam para outras cidades?",
+      "resposta": "Sim! Atendemos empresas (CNPJ) e eventos com emissão de Nota Fiscal e envio seguro via transportadora ou Correios para todo o Brasil."
+    }
+  ]
+}

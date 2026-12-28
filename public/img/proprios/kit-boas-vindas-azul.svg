@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect x="75" y="130" width="450" height="330" rx="22" fill="#0F172A" stroke="#1D5CFF" stroke-width="6"/>
+  <rect x="95" y="150" width="410" height="290" rx="14" fill="#1E293B"/>
+  <!-- Garrafa Azul Royal -->
+  <rect x="135" y="195" width="76" height="205" rx="18" fill="#1D5CFF" stroke="#60A5FA" stroke-width="3"/>
+  <rect x="149" y="170" width="48" height="30" rx="8" fill="#CBD5E1"/>
+  <rect x="145" y="265" width="56" height="6" rx="3" fill="#FFFFFF"/>
+  <!-- Caderno Azul Royal -->
+  <rect x="240" y="185" width="160" height="215" rx="12" fill="#1546CC" stroke="#60A5FA" stroke-width="3"/>
+  <rect x="378" y="185" width="10" height="215" fill="#00A8E8"/>
+  <rect x="268" y="255" width="84" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="282" y="275" width="56" height="6" rx="3" fill="#BFDBFE"/>
+  <!-- Caneta Azul -->
+  <rect x="435" y="200" width="22" height="185" rx="11" fill="#1D5CFF" stroke="#93C5FD" stroke-width="2.5"/>
+  <rect x="439" y="220" width="5" height="48" rx="2.5" fill="#FFFFFF"/>
+  <polygon points="436,385 456,385 446,408" fill="#E2E8F0"/>
+  <rect x="175" y="492" width="250" height="36" rx="18" fill="#1D5CFF"/>
+  <text x="300" y="515" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">KIT BOAS-VINDAS • AZUL ROYAL</text>
+</svg>

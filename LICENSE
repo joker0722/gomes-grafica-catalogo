@@ -1,0 +1,99 @@
+LICENÇA COMERCIAL PROPRIETÁRIA — ANTI-CLONE, ANTI-CLOUD, USO E DESENVOLVIMENTO RESTRITOS
+PROPRIETARY COMMERCIAL LICENSE — ANTI-CLONE, ANTI-CLOUD, RESTRICTED USE & DEVELOPMENT
+
+Copyright (c) 2026 Pedro Henrique Gomes (@joker0722) & Gomes Gráfica.
+Todos os direitos reservados. All rights reserved.
+
+===============================================================================
+1. NATUREZA DO REPOSITÓRIO (VITRINE DE PORTFÓLIO — CÓDIGO FECHADO)
+===============================================================================
+A visualização pública deste repositório no GitHub tem finalidade EXCLUSIVA de
+demonstração técnica e portfólio profissional de engenharia de software de
+Pedro Henrique Gomes (@joker0722).
+
+A publicação do código para leitura NÃO concede licença open-source, NÃO autoriza
+clonagem para uso próprio ou comercial, NÃO autoriza hospedagem em nuvem (cloud)
+e NÃO transfere quaisquer direitos de propriedade intelectual, uso ou
+desenvolvimento.
+
+===============================================================================
+2. LICENÇA DE USO RESTRITA (CONDIÇÃO TÉCNICA E CONTRATUAL)
+===============================================================================
+Todo o software, incluindo código-fonte back-end e front-end, arquitetura,
+design system, simulador virtual de estampa, gerador de catálogos PDF,
+integrações de API, painel administrativo, scripts, documentação e ativos
+visuais associados ("Software"), é propriedade exclusiva dos Titulares
+("Licenciantes").
+
+Qualquer instalação, execução ou operação do Software é ESTRITAMENTE CONDICIONADA
+à posse de:
+  (a) Autorização formal e expressa por escrito dos Licenciantes; E
+  (b) Chave de licença criptográfica válida e ativa (`LICENSE_KEY`, assinada
+      digitalmente via Ed25519 pelos Licenciantes), vinculada ao titular,
+      domínio e prazo autorizados.
+
+===============================================================================
+3. CLÁUSULA ANTI-CLONE E ANTI-CLOUD (PROIBIÇÃO DE CÓPIA E HOSPEDAGEM)
+===============================================================================
+Sem licença contratual válida e chave `LICENSE_KEY` emitida formalmente pelos
+Licenciantes, é ESTRITAMENTE PROIBIDO:
+  a) Clonar, baixar, espelhar (mirror), fazer fork ou copiar o Software (no todo
+     ou em parte) para execução local, corporativa, comercial ou educacional
+     não autorizada;
+  b) Implantar, hospedar, publicar ou operar o Software em qualquer provedor de
+     nuvem (cloud), PaaS, VPS, container, servidor dedicado ou ambiente SaaS
+     (incluindo, sem limitação, Discloud, Vercel, AWS, GCP, Azure, Railway,
+     Render, DigitalOcean, Cloudflare ou infraestrutura própria);
+  c) Ofertar o Software como serviço (SaaS), white-label, revenda, aluguel,
+     sublicenciamento, cessão ou transferência a terceiros;
+  d) Remover, contornar, adulterar, desativar ou realizar engenharia reversa do
+     mecanismo obrigatório de validação de licença Ed25519 (`services/license.js`),
+     de restrições de domínio ou de avisos de direitos autorais.
+
+===============================================================================
+4. LICENÇA DE DESENVOLVIMENTO E PROIBIÇÃO DE OBRAS DERIVADAS
+===============================================================================
+Nenhum direito de modificação, adaptação ou desenvolvimento derivado é concedido
+a terceiros. É ESTRITAMENTE PROIBIDO:
+  a) Modificar, refatorar, traduzir, adaptar ou criar obras derivadas com base
+     no código-fonte, layout, fluxos ou arquitetura deste Software;
+  b) Extrair módulos, componentes, regras de negócio, scripts de geração de PDF,
+     simulador de estampa ou estilos CSS para reutilização em outros projetos
+     comerciais, freelancers ou pessoais;
+  c) Utilizar o código-fonte, no todo ou em parte, para treinamento de modelos
+     ou reprodução automatizada sem consentimento expresso dos Licenciantes.
+
+===============================================================================
+5. PROTEÇÃO LEGAL, REVOGAÇÃO E SANÇÕES
+===============================================================================
+Este Software é protegido pela legislação brasileira e tratados internacionais
+de propriedade intelectual, em especial:
+  - Lei de Software (Lei nº 9.609/1998);
+  - Lei de Direitos Autorais (Lei nº 9.610/1998);
+  - Código Civil e Código Penal aplicáveis a violação de direitos autorais e
+    concorrência desleal.
+
+Qualquer violação a esta Licença encerra automaticamente eventual autorização
+prévia e sujeita o infrator às medidas judiciais cabíveis, incluindo pedidos de
+remoção imediata (DMCA / takedown), busca e apreensão, indenização por perdas e
+danos e sanções penais.
+
+===============================================================================
+6. LICENCIAMENTO COMERCIAL E CONTATO
+===============================================================================
+Para contratar licença comercial autorizada, customização oficial ou projetos
+sob medida:
+  - Autor / Engenharia: Pedro Henrique Gomes (@joker0722)
+    GitHub:   https://github.com/joker0722
+    LinkedIn: https://www.linkedin.com/in/pedro-henrique-gomes-da-silva-193b493b7
+  - Marca / Operação: Gomes Gráfica
+
+-------------------------------------------------------------------------------
+ENGLISH SUMMARY (ALL RIGHTS RESERVED — ANTI-CLONE & ANTI-CLOUD):
+This repository is published strictly for read-only portfolio inspection by
+Pedro Henrique Gomes (@joker0722). No open-source license is granted.
+Cloning for execution, cloud/VPS/container deployment, hosting, SaaS resale,
+modification, derivative development, code extraction, redistribution, or
+bypassing the Ed25519 `LICENSE_KEY` verification is strictly prohibited without
+written authorization and a valid signed license from the copyright holders.
+Unauthorized use is subject to DMCA takedown and civil/criminal remedies.

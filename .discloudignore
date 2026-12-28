@@ -1,0 +1,10 @@
+node_modules/
+.git/
+*.zip
+*.log
+*.pem
+license-private.pem
+.DS_Store
+Thumbs.db
+data/*.tmp
+scripts/

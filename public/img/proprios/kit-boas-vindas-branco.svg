@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  <rect x="75" y="130" width="450" height="330" rx="22" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="6"/>
+  <rect x="95" y="150" width="410" height="290" rx="14" fill="#F1F5F9"/>
+  <!-- Garrafa Branca -->
+  <rect x="135" y="195" width="76" height="205" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="149" y="170" width="48" height="30" rx="8" fill="#94A3B8"/>
+  <rect x="145" y="265" width="56" height="6" rx="3" fill="#1D5CFF"/>
+  <!-- Caderno Branco -->
+  <rect x="240" y="185" width="160" height="215" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="378" y="185" width="10" height="215" fill="#8B2CF5"/>
+  <rect x="268" y="255" width="84" height="10" rx="5" fill="#0F172A"/>
+  <rect x="282" y="275" width="56" height="6" rx="3" fill="#94A3B8"/>
+  <!-- Caneta Branca -->
+  <rect x="435" y="200" width="22" height="185" rx="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+  <rect x="439" y="220" width="5" height="48" rx="2.5" fill="#1D5CFF"/>
+  <polygon points="436,385 456,385 446,408" fill="#64748B"/>
+  <rect x="180" y="492" width="240" height="36" rx="18" fill="#0F172A"/>
+  <text x="300" y="515" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">KIT BOAS-VINDAS • BRANCO</text>
+</svg>

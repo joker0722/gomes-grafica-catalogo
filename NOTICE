@@ -1,0 +1,27 @@
+AVISO DE PROPRIEDADE INTELECTUAL E DIREITOS AUTORAIS (NOTICE)
+=============================================================
+
+Projeto: Catálogo Corporativo B2B — Gomes Gráfica
+Autoria de Engenharia: Pedro Henrique Gomes (@joker0722)
+Marca Licenciada: Gomes Gráfica
+Ano: 2026
+
+1. DIREITOS RESERVADOS
+Todo o código-fonte, arquitetura, layout, documentação e ativos autorais deste
+repositório são protegidos por direitos autorais (Lei nº 9.609/1998 e Lei nº
+9.610/1998) e regidos pela licença proprietária restrita em `./LICENSE`.
+
+2. PROIBIÇÃO ANTI-CLONE, ANTI-CLOUD E DESENVOLVIMENTO NÃO AUTORIZADO
+- Não é permitido clonar este repositório para operar, hospedar em nuvem/cloud
+  ou redistribuir sem chave `LICENSE_KEY` assinada (Ed25519) e contrato formal.
+- Não é permitido criar projetos derivados ou extrair módulos deste código para
+  uso em projetos de terceiros.
+
+3. PROTEÇÃO CRIPTOGRÁFICA
+A inicialização do servidor requer validação obrigatória de assinatura Ed25519
+(`services/license.js`). A chave privada de emissão nunca é incluída no código.
+
+4. MARCAS DE TERCEIROS
+Nomes e logotipos de terceiros eventualmente mencionados na documentação
+(Node.js, Express, Discloud, WhatsApp, XBZ, PDFKit) pertencem aos seus
+respectivos proprietários.

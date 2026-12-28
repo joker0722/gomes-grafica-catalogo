@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="cv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D5CFF"/>
+      <stop offset="100%" stop-color="#8B2CF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#F8FAFC"/>
+  <!-- Cartao Traseiro -->
+  <g transform="rotate(-7 300 280)">
+    <rect x="125" y="160" width="330" height="190" rx="16" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+    <rect x="125" y="160" width="330" height="10" rx="4" fill="url(#cv)"/>
+    <circle cx="290" cy="255" r="34" fill="url(#cv)"/>
+    <text x="290" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">LOGO</text>
+  </g>
+  <!-- Cartao Frontal -->
+  <g transform="rotate(4 310 340)">
+    <rect x="155" y="255" width="330" height="190" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <rect x="185" y="290" width="140" height="14" rx="7" fill="#0F172A"/>
+    <rect x="185" y="314" width="95" height="9" rx="4.5" fill="#1D5CFF"/>
+    <rect x="185" y="365" width="160" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="185" y="384" width="130" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="185" y="403" width="145" height="8" rx="4" fill="#CBD5E1"/>
+    <circle cx="430" cy="395" r="24" fill="#B8E61E"/>
+  </g>
+  <rect x="160" y="505" width="280" height="36" rx="18" fill="#0F172A"/>
+  <text x="300" y="528" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">COUCHÊ 300G • VERNIZ LOCALIZADO</text>
+</svg>

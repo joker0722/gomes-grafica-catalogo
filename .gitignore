@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente com credenciais sensíveis (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Chaves privadas e arquivos de licença (NUNCA versionar)
+license-private.pem
+*.pem
+*.key
+license.key
+
+# Cache local, custos privados, métricas e arquivos temporários
+data/catalogo-xbz.json
+data/xbz-costs-private.json
+data/sync-meta.json
+data/analytics.json
+data/*.tmp
+
+# Logs, backups, pastas temporárias de deploy e SO
+discloud/
+.cache/
+backup-*.json
+*.zip
+*.log
+*.bak
+npm-debug.log*
+.DS_Store
+Thumbs.db

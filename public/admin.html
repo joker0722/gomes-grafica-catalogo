@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Catálogo de Brindes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+  <script src="/js/theme-init.js?v=3"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=19">
+</head>
+<body>
+  <div class="accent-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <img src="/img/logo.png?v=2" alt="Logo oficial" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name" data-store-name>Catálogo de Brindes</span>
+          <span class="brand-sub">Painel Administrativo &amp; Gestão Visual</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" data-theme-toggle title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="/" class="btn btn-outline btn-sm">&larr; Ver Vitrine</a>
+        <button type="button" id="adminLogoutBtn" class="btn btn-ghost btn-sm" style="display: none;">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="container">
+      <!-- Tela de Login -->
+      <section id="adminLoginSection" class="admin-login-card">
+        <h1>Acesso Administrativo</h1>
+        <p style="margin:0 0 18px; color:var(--text-muted); font-size:0.9rem;">
+          Informe a chave <code>ADMIN_SECRET</code> configurada no servidor para gerenciar produtos próprios, comunicação visual, aparência e sincronização XBZ.
+        </p>
+        <div id="loginErrorBox" class="alert-banner alert-error" style="display: none;"></div>
+        <form id="adminLoginForm" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="field-group">
+            <label for="adminSecretInput">Chave Administrativa</label>
+            <input type="password" id="adminSecretInput" class="text-input" placeholder="Digite a senha do painel" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Entrar no Painel</button>
+        </form>
+      </section>
+
+      <!-- Dashboard Protegido -->
+      <section id="adminDashboardSection" style="display: none;">
+        <div class="admin-topbar">
+          <div>
+            <h1>Central de Gestão do Catálogo</h1>
+            <span style="color:var(--text-muted); font-size:0.88rem;">Gerencie Comunicação Visual, Produtos Próprios, Tema/Aparência e Sincronização XBZ</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/api/admin/backup" class="btn btn-outline btn-sm" download>Backup JSON</a>
+            <button type="button" id="refreshStatusBtn" class="btn btn-outline btn-sm">Atualizar Dados</button>
+            <button type="button" id="quickNewProprioBtn" class="btn btn-secondary btn-sm">+ Novo Produto Próprio</button>
+          </div>
+        </div>
+
+        <div id="adminFeedbackBox" class="alert-banner" style="display: none;"></div>
+
+        <!-- KPIs Gerais -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Produtos XBZ</div>
+            <div class="admin-stat-num" id="statXbzCount">0</div>
+            <div class="admin-stat-sub" id="statXbzRaw">0 variações brutas</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Produtos Próprios</div>
+            <div class="admin-stat-num" id="statPropriosCount" style="color:var(--secondary);">0</div>
+            <div class="admin-stat-sub" id="statAreasSummary">Comunicação Visual, Kits e mais</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Última Sincronização</div>
+            <div class="admin-stat-num" id="statLastSync" style="font-size:1.08rem;">—</div>
+            <div class="admin-stat-sub" id="statSyncMode">Cron: 06h, 11h, 15h, 19h</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Cota Diária XBZ</div>
+            <div class="admin-stat-num" id="statQuota">0 / 12</div>
+            <div class="admin-stat-sub" id="statQuotaNote">Trava local em 10 chamadas/dia</div>
+          </div>
+        </div>
+
+        <!-- Navegação por Abas -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="produtos">Produtos Próprios &amp; Áreas</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Catálogos em PDF
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="radar">Radar &amp; Curadoria XBZ</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="visual">Aparência, Tema &amp; Melhorias</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="sync">Sincronização XBZ</button>
+        </div>
+
+        <!-- ================================================================
+             ABA 1: PRODUTOS PRÓPRIOS & ÁREAS (COMUNICAÇÃO VISUAL, KITS, ETC.)
+             ================================================================ -->
+        <div class="admin-panel-view active" id="tabViewProdutos">
+          <!-- Formulário Criar / Editar com Templates Rápidos -->
+          <div class="admin-card" id="proprioFormCard" style="display: none;">
+            <div class="admin-card-header">
+              <h2 id="proprioFormTitle">Novo Produto Próprio</h2>
+              <button type="button" id="cancelProprioFormBtn" class="btn btn-ghost btn-sm">Fechar</button>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
+                Modelos Rápidos por Área (clique para preencher automaticamente)
+              </div>
+              <div class="template-grid" id="productTemplateGrid"></div>
+            </div>
+
+            <form id="proprioForm" style="display:flex; flex-direction:column; gap:16px;">
+              <input type="hidden" id="editingOriginalCode" value="">
+
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="propArea">Área / Linha *</label>
+                  <select id="propArea" class="select-input">
+                    <option value="Comunicação Visual">Comunicação Visual</option>
+                    <option value="Kits Corporativos">Kits Corporativos</option>
+                    <option value="Impressos Gráficos">Impressos Gráficos</option>
+                    <option value="Vestuário e Uniformes">Vestuário e Uniformes</option>
+                    <option value="Produtos Próprios">Brindes Especiais / Próprios</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="propCodigo">Código *</label>
+                  <input type="text" id="propCodigo" class="text-input" placeholder="Ex.: PROP-009" required>
+                </div>
+                <div class="field-group">
+                  <label for="propSubcategoria">Subcategoria</label>
+                  <input type="text" id="propSubcategoria" class="text-input" placeholder="Ex.: Wind Banners, Fachadas, Adesivos">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="propNome">Nome do Produto *</label>
+                  <input type="text" id="propNome" class="text-input" placeholder="Ex.: Faixa em Lona 440g com Ilhós" required>
+                </div>
+                <div class="field-group">
+                  <label for="propCategoria">Categoria na Vitrine</label>
+                  <input type="text" id="propCategoria" class="text-input" placeholder="Ex.: Comunicação Visual">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="propDescricao">Descrição Comercial</label>
+                <textarea id="propDescricao" class="obs-textarea" placeholder="Explique diferenciais, aplicações (eventos, PDV, fachadas, onboarding) e personalização..."></textarea>
+              </div>
+
+              <!-- Preview & Upload da Imagem Principal -->
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="propImagem">Imagem Principal (URL ou upload ao lado)</label>
+                  <input type="text" id="propImagem" class="text-input" placeholder="/img/proprios/...">
+                </div>
+                <div class="field-group">
+                  <label for="propUploadFile">Enviar imagem do computador (PNG, JPG ou WEBP • máx. 5 MB)</label>
+                  <input type="file" id="propUploadFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" class="text-input" style="padding:8px;">
+                </div>
+              </div>
+              <div class="img-preview-box">
+                <img id="propImgPreview" src="/img/logo.png?v=2" alt="Prévia">
+                <div style="font-size:0.82rem; color:var(--text-muted);">
+                  <strong style="color:var(--text-strong); display:block;">Prévia da Foto Principal</strong>
+                  A imagem enviada aparece imediatamente na vitrine e na página de detalhes.
+                </div>
+              </div>
+
+              <!-- Especificações Técnicas (Comunicação Visual, Gráfica, Vestuário, Kits) -->
+              <div class="form-section-title">Especificações Técnicas (exibidas automaticamente na Ficha Técnica)</div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="specMaterial">Material / Substrato</label>
+                  <input type="text" id="specMaterial" class="text-input" placeholder="Ex.: Lona 440g, ACM 3mm, Vinil Polimérico, Algodão 30.1">
+                </div>
+                <div class="field-group">
+                  <label for="specAcabamento">Acabamento</label>
+                  <input type="text" id="specAcabamento" class="text-input" placeholder="Ex.: Bastão e cordão, Ilhós, Recorte CNC, Verniz UV">
+                </div>
+                <div class="field-group">
+                  <label for="specImpressao">Impressão / Gravação</label>
+                  <input type="text" id="specImpressao" class="text-input" placeholder="Ex.: Digital 1440dpi, Sublimação Dupla Face, Laser, DTF">
+                </div>
+                <div class="field-group">
+                  <label for="specMedidas">Medidas / Formatos disponíveis</label>
+                  <input type="text" id="specMedidas" class="text-input" placeholder="Ex.: 80x120cm, 100x150cm ou Sob Medida">
+                </div>
+              </div>
+
+              <div class="form-grid-4">
+                <div class="field-group">
+                  <label for="specPrazo">Prazo Médio de Produção</label>
+                  <input type="text" id="specPrazo" class="text-input" placeholder="Ex.: 3 a 5 dias úteis">
+                </div>
+                <div class="field-group">
+                  <label for="specUnidade">Unidade de Orçamento</label>
+                  <select id="specUnidade" class="select-input">
+                    <option value="un.">Unidade (un.)</option>
+                    <option value="m²">Metro quadrado (m²)</option>
+                    <option value="kit">Kit (kit)</option>
+                    <option value="milheiro">Milheiro</option>
+                    <option value="pç">Peça (pç)</option>
+                    <option value="par">Par (par)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="specQtdMinima">Quantidade Inicial / Mínima</label>
+                  <input type="number" min="1" id="specQtdMinima" class="text-input" placeholder="Ex.: 1, 10, 50">
+                </div>
+                <div class="field-group">
+                  <label for="propValorInterno">Valor Interno (R$ — só Admin)</label>
+                  <input type="number" step="0.01" min="0" id="propValorInterno" class="text-input" placeholder="Opcional (ex.: 45.00)">
+                </div>
+              </div>
+
+              <div class="form-section-title">Dimensões Físicas (opcional)</div>
+              <div class="form-grid-4">
+                <div class="field-group">
+                  <label for="propAltura">Altura (cm)</label>
+                  <input type="number" step="0.1" min="0" id="propAltura" class="text-input" placeholder="Opcional">
+                </div>
+                <div class="field-group">
+                  <label for="propLargura">Largura (cm)</label>
+                  <input type="number" step="0.1" min="0" id="propLargura" class="text-input" placeholder="Opcional">
+                </div>
+                <div class="field-group">
+                  <label for="propProfundidade">Profundidade (cm)</label>
+                  <input type="number" step="0.1" min="0" id="propProfundidade" class="text-input" placeholder="Opcional">
+                </div>
+                <div class="field-group">
+                  <label for="propPeso">Peso (g)</label>
+                  <input type="number" step="1" min="0" id="propPeso" class="text-input" placeholder="Opcional">
+                </div>
+              </div>
+
+              <div class="filter-checks">
+                <label class="check-pill">
+                  <input type="checkbox" id="propEmEstoque" checked>
+                  <span>Disponível para orçamento</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" id="propDestaque">
+                  <span>Destaque na primeira página da vitrine</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" id="propPonta">
+                  <span>Selo Ponta de Estoque</span>
+                </label>
+              </div>
+
+              <div>
+                <div class="admin-card-header" style="margin-bottom:10px;">
+                  <label style="font-weight:800; color:var(--text-strong); font-size:0.92rem;">Variações (Cores, Tamanhos ou Acabamentos)</label>
+                  <button type="button" id="addVariationRowBtn" class="btn btn-outline btn-sm">+ Adicionar Variação</button>
+                </div>
+                <div id="variationsEditorList"></div>
+              </div>
+
+              <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" id="cancelProprioFormBtn2" class="btn btn-outline">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar Produto</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Lista de Produtos Próprios -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2>Catálogo de Produtos Próprios &amp; Comunicação Visual</h2>
+              <button type="button" id="newProprioBtn" class="btn btn-secondary btn-sm">+ Cadastrar Novo Item</button>
+            </div>
+
+            <div class="admin-filter-row">
+              <input type="search" id="adminSearchProprios" class="text-input" style="max-width:280px;" placeholder="Filtrar por nome ou código...">
+              <select id="adminFilterArea" class="select-input" style="max-width:220px;">
+                <option value="">Todas as áreas</option>
+                <option value="Comunicação Visual">Comunicação Visual</option>
+                <option value="Kits Corporativos">Kits Corporativos</option>
+                <option value="Impressos Gráficos">Impressos Gráficos</option>
+                <option value="Vestuário e Uniformes">Vestuário e Uniformes</option>
+                <option value="Produtos Próprios">Outros Próprios</option>
+              </select>
+              <input type="number" step="0.01" min="0" id="adminProprioMinPrice" class="text-input" style="max-width:140px;" placeholder="Valor mín. (R$)">
+              <input type="number" step="0.01" min="0" id="adminProprioMaxPrice" class="text-input" style="max-width:140px;" placeholder="Valor máx. (R$)">
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Área / Subcategoria</th>
+                    <th>Valor (Admin)</th>
+                    <th>Opções</th>
+                    <th>Mínimo</th>
+                    <th style="text-align:right;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="propriosTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ABA 2: CONSTRUTOR DE CATÁLOGOS EM PDF (POR PRODUTO, COR E ESTOQUE)
+             ================================================================ -->
+        <div class="admin-panel-view" id="tabViewPdf">
+          <div class="admin-card" style="padding:18px 22px; margin-bottom:18px;">
+            <div class="admin-card-header" style="margin-bottom:10px;">
+              <div>
+                <h2>Gerador de Catálogos em PDF Personalizados</h2>
+                <span style="font-size:0.84rem; color:var(--text-muted);">
+                  Veja os <strong>valores internos</strong>, filtre por <strong>faixa de preço</strong>, categoria, <strong>cor exata</strong> e <strong>estoque</strong>, adicione todos os filtrados em 1 clique e gere um catálogo PDF sem valores com botões para o <strong>Site</strong> e <strong>WhatsApp</strong>.
+                </span>
+              </div>
+            </div>
+            <div style="font-size:0.74rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
+              Atalhos Rápidos (1 clique):
+            </div>
+            <div class="pdf-presets-strip" id="pdfPresetsStrip" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="pdf-builder-layout">
+            <!-- Coluna Esquerda: Buscador e Seletor de Produtos + Cor -->
+            <div class="admin-card" style="margin-bottom:0;">
+              <div class="admin-card-header" style="margin-bottom:12px;">
+                <h2>1. Selecionar Produtos e Cores</h2>
+              </div>
+
+              <div class="pdf-filters-box">
+                <div class="pdf-filters-row">
+                  <input type="search" id="pdfBuscaInput" class="text-input" placeholder="Buscar produto, código ou SKU (ex.: canetas)...">
+                  <select id="pdfCategoriaSelect" class="select-input">
+                    <option value="">Todas as categorias</option>
+                  </select>
+                  <select id="pdfCorSelect" class="select-input">
+                    <option value="">Todas as cores</option>
+                  </select>
+                  <select id="pdfOrigemSelect" class="select-input">
+                    <option value="todos">Todas origens</option>
+                    <option value="xbz">Catálogo XBZ</option>
+                    <option value="proprio">Produtos Próprios</option>
+                  </select>
+                </div>
+
+                <!-- Filtro Interno por Valor & Ordenação (NÃO aparece no PDF gerado) -->
+                <div class="pdf-price-filter-row">
+                  <div class="pdf-price-inputs">
+                    <span class="pdf-price-filter-label">Valor (R$):</span>
+                    <input type="number" step="0.5" min="0" id="pdfPrecoMinInput" class="text-input pdf-price-input" placeholder="Mínimo" aria-label="Valor mínimo em reais">
+                    <span style="color:var(--text-muted); font-size:0.8rem; font-weight:700;">até</span>
+                    <input type="number" step="0.5" min="0" id="pdfPrecoMaxInput" class="text-input pdf-price-input" placeholder="Máximo" aria-label="Valor máximo em reais">
+                    <button type="button" id="pdfClearPriceBtn" class="btn btn-ghost btn-sm" style="display:none; padding:5px 8px; font-size:0.74rem;" title="Limpar filtro de valor">Limpar</button>
+                  </div>
+                  <select id="pdfOrdenarSelect" class="select-input pdf-sort-select" aria-label="Ordenar resultados">
+                    <option value="relevancia">Ordenar: Relevância</option>
+                    <option value="preco-asc">Ordenar: Menor valor</option>
+                    <option value="preco-desc">Ordenar: Maior valor</option>
+                    <option value="nome-asc">Ordenar: Nome (A–Z)</option>
+                  </select>
+                  <span class="pdf-price-internal-tag" title="Este filtro serve apenas para localizar os produtos certos — os valores não são impressos no PDF.">
+                    Filtro interno &bull; não vai no PDF
+                  </span>
+                </div>
+
+                <div class="pdf-price-pills" id="pdfPricePills"></div>
+
+                <div class="pdf-color-pills" id="pdfColorPills"></div>
+
+                <div class="filter-checks">
+                  <label class="check-pill">
+                    <input type="checkbox" id="pdfChkEstoque" checked>
+                    <span><strong>Somente com estoque nesta cor</strong></span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="checkbox" id="pdfChkPonta">
+                    <span>Somente ponta de estoque</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="pdf-bulk-bar">
+                <div id="pdfResultsSummary">Carregando produtos...</div>
+                <div class="pdf-bulk-actions">
+                  <button type="button" id="pdfBtnAddPage" class="btn btn-outline btn-sm">+ Adicionar Página</button>
+                  <button type="button" id="pdfBtnAddAll" class="btn btn-secondary btn-sm">+ Adicionar Todos</button>
+                </div>
+              </div>
+
+              <div class="pdf-picker-grid" id="pdfPickerGrid"></div>
+              <div class="pagination-bar" id="pdfPickerPagination" style="margin-top:18px;"></div>
+            </div>
+
+            <!-- Coluna Direita (Fixa): Configuração do PDF + Fila Selecionada -->
+            <aside class="pdf-builder-sidebar">
+              <div class="admin-card" style="margin-bottom:0;">
+                <div class="admin-card-header" style="margin-bottom:12px;">
+                  <div>
+                    <h2>2. Montar &amp; Gerar PDF</h2>
+                    <span id="pdfPagesEstimate" style="font-size:0.78rem; color:var(--text-muted);">Nenhum item selecionado</span>
+                  </div>
+                  <span class="bag-badge" id="pdfSelectedCounterBadge">0 / 1000</span>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+                  <div class="field-group">
+                    <label for="pdfTituloInput">Título do Catálogo *</label>
+                    <input type="text" id="pdfTituloInput" class="text-input" value="Catálogo Personalizado de Brindes" placeholder="Ex.: Catálogo de Canetas Pretas">
+                  </div>
+                  <div class="field-group">
+                    <label for="pdfSubtituloInput">Subtítulo (opcional)</label>
+                    <input type="text" id="pdfSubtituloInput" class="text-input" placeholder="Ex.: Seleção pronta entrega em estoque">
+                  </div>
+                  <div class="field-group">
+                    <label for="pdfClienteInput">Preparado para (Cliente / Empresa — opcional)</label>
+                    <input type="text" id="pdfClienteInput" class="text-input" placeholder="Ex.: Empresa Exemplo Ltda">
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field-group">
+                      <label for="pdfPerPageSelect">Itens por Página</label>
+                      <select id="pdfPerPageSelect" class="select-input">
+                        <option value="6" selected>6 por página (2x3 • Ideal)</option>
+                        <option value="9">9 por página (3x3 • Compacto)</option>
+                        <option value="4">4 por página (2x2 • Destaque)</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label for="pdfCoverStyleSelect">Capa do PDF</label>
+                      <select id="pdfCoverStyleSelect" class="select-input">
+                        <option value="dark" selected>Capa Escura Premium</option>
+                        <option value="light">Capa Clara Editorial</option>
+                        <option value="none">Sem Capa (direto grade)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="filter-checks" style="gap:12px;">
+                    <label class="check-pill" style="font-size:0.78rem;">
+                      <input type="checkbox" id="pdfOptEstoque" checked>
+                      <span>Selo de estoque</span>
+                    </label>
+                    <label class="check-pill" style="font-size:0.78rem;">
+                      <input type="checkbox" id="pdfOptSpecs" checked>
+                      <span>Dimensões/specs</span>
+                    </label>
+                    <label class="check-pill" style="font-size:0.78rem;">
+                      <input type="checkbox" id="pdfOptDesc" checked>
+                      <span>Descrição</span>
+                    </label>
+                  </div>
+
+                  <!-- Preço Calculado Opcional (Desmarcado por padrão — filtro de valor não imprime preço) -->
+                  <div class="pdf-pricing-box">
+                    <label class="check-pill" style="font-size:0.8rem;">
+                      <input type="checkbox" id="pdfOptShowPrice">
+                      <span><strong>Mostrar preço sugerido no PDF</strong> (opcional — desmarcado por padrão)</span>
+                    </label>
+                    <span style="font-size:0.72rem; color:var(--text-muted);">
+                      Com esta opção desmarcada, mesmo filtrando por valor ao lado, o PDF sai <strong>sem nenhum valor</strong>.
+                    </span>
+                    <div id="pdfPricingControls" style="display:none; flex-direction:column; gap:6px;">
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <label for="pdfMarkupInput" style="font-size:0.76rem; font-weight:700; color:var(--text-muted); white-space:nowrap;">Margem XBZ (%):</label>
+                        <input type="number" id="pdfMarkupInput" class="text-input" value="45" min="0" max="500" step="1" style="padding:6px 10px; max-width:95px; font-size:0.82rem;">
+                      </div>
+                      <span style="font-size:0.72rem; color:var(--text-muted);">
+                        A vitrine pública continua 100% "Sob consulta". Você também pode digitar um preço manual em cada item abaixo.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+                  <button type="button" id="pdfBtnDownload" class="btn btn-primary btn-full" disabled>
+                    Baixar Catálogo em PDF
+                  </button>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" id="pdfBtnPreview" class="btn btn-outline btn-sm" disabled>Pré-visualizar PDF</button>
+                    <button type="button" id="pdfBtnSaveModel" class="btn btn-outline btn-sm" disabled>Salvar Modelo</button>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                  <strong style="font-size:0.84rem; color:var(--text-strong);">Itens Selecionados</strong>
+                  <button type="button" id="pdfBtnClearQueue" class="drawer-clear-btn">Limpar tudo</button>
+                </div>
+
+                <div class="pdf-queue-list" id="pdfQueueList"></div>
+              </div>
+
+              <!-- Modelos Salvos -->
+              <div class="admin-card" style="margin-bottom:0;">
+                <div class="admin-card-header" style="margin-bottom:10px;">
+                  <h2 style="font-size:0.98rem;">Modelos de Catálogo Salvos</h2>
+                </div>
+                <div id="pdfSavedModelsList"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ABA 3: RADAR DE DEMANDA (ANALYTICS) & CURADORIA XBZ
+             ================================================================ -->
+        <div class="admin-panel-view" id="tabViewRadar">
+          <!-- KPIs do Radar -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h2>Radar de Demanda &amp; Conversão</h2>
+                <span style="font-size:0.82rem; color:var(--text-muted);">Acompanhe em tempo real o que seus clientes estão buscando, vendo e clicando no WhatsApp</span>
+              </div>
+              <button type="button" id="radarResetBtn" class="btn btn-danger-outline btn-sm">Zerar Métricas</button>
+            </div>
+
+            <div class="admin-stats-grid" style="margin-bottom:18px;">
+              <div class="admin-stat-card">
+                <div class="admin-stat-label">Produtos Vistos</div>
+                <div class="admin-stat-num" id="radarStatViews">0</div>
+                <div class="admin-stat-sub">Acessos às páginas de detalhes</div>
+              </div>
+              <div class="admin-stat-card">
+                <div class="admin-stat-label">Buscas Realizadas</div>
+                <div class="admin-stat-num" id="radarStatSearches">0</div>
+                <div class="admin-stat-sub">Pesquisas na vitrine</div>
+              </div>
+              <div class="admin-stat-card">
+                <div class="admin-stat-label">Cliques WhatsApp</div>
+                <div class="admin-stat-num" id="radarStatWa" style="color:var(--whatsapp);">0</div>
+                <div class="admin-stat-sub">Direto + Sacola + Atendimento</div>
+              </div>
+              <div class="admin-stat-card">
+                <div class="admin-stat-label">PDFs da Sacola</div>
+                <div class="admin-stat-num" id="radarStatPdf" style="color:var(--primary);">0</div>
+                <div class="admin-stat-sub">Baixados pelos clientes</div>
+              </div>
+            </div>
+
+            <div class="radar-grid">
+              <div>
+                <h3 style="margin:0 0 10px; font-size:0.94rem; color:var(--text-strong);">Termos Mais Buscados</h3>
+                <div class="radar-list" id="radarTopSearches"></div>
+                <h3 style="margin:18px 0 10px; font-size:0.94rem; color:var(--text-strong);">Buscas Sem Resultado (Oportunidades)</h3>
+                <div class="radar-list" id="radarZeroSearches"></div>
+              </div>
+              <div>
+                <h3 style="margin:0 0 10px; font-size:0.94rem; color:var(--text-strong);">Produtos Mais Visualizados</h3>
+                <div class="radar-list" id="radarTopProducts"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curadoria do Catálogo XBZ -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h2>Curadoria do Catálogo XBZ</h2>
+                <span id="curHiddenCountLabel" style="font-size:0.82rem; color:var(--text-muted);">—</span>
+              </div>
+              <label class="check-pill">
+                <input type="checkbox" id="curChkHideNoImg" checked>
+                <span><strong>Ocultar automaticamente itens XBZ sem foto</strong></span>
+              </label>
+            </div>
+
+            <div class="field-group" style="margin-bottom:14px;">
+              <label for="curSearchXbzInput">Buscar produto XBZ para destacar no topo ou ocultar da vitrine</label>
+              <input type="search" id="curSearchXbzInput" class="text-input" placeholder="Digite nome ou código XBZ (ex.: garrafa, caneta, 06520)...">
+            </div>
+
+            <div id="curSearchResults" style="margin-bottom:20px;"></div>
+
+            <div class="radar-grid" style="margin-bottom:0;">
+              <div>
+                <h3 style="margin:0 0 10px; font-size:0.92rem; color:var(--secondary);">★ Produtos XBZ Destacados no Topo</h3>
+                <div id="curFeaturedList"></div>
+              </div>
+              <div>
+                <h3 style="margin:0 0 10px; font-size:0.92rem; color:var(--text-muted);">Produtos XBZ Ocultados Manualmente</h3>
+                <div id="curHiddenList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ABA 4: APARÊNCIA, TEMA & GESTÃO DE MELHORIAS VISUAIS
+             ================================================================ -->
+        <div class="admin-panel-view" id="tabViewVisual">
+          <!-- Diagnóstico Visual & Melhorias -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2>Diagnóstico Visual &amp; Oportunidades de Melhoria</h2>
+              <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>Testar Tema Claro / Escuro</button>
+            </div>
+            <div class="health-grid" id="visualHealthGrid"></div>
+          </div>
+
+          <!-- Editor de Aparência & Vitrine -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2>Personalização Visual da Vitrine e Rodapé</h2>
+              <span style="font-size:0.82rem; color:var(--text-muted);">Salva direto em <code>data/site-settings.json</code> e aplica na hora</span>
+            </div>
+
+            <form id="settingsForm" style="display:flex; flex-direction:column; gap:16px;">
+              <!-- Carrossel / Banner de Imagens da Página Inicial (1 a 10 imagens) -->
+              <div class="admin-banner-manager-box">
+                <div class="admin-card-header" style="margin-bottom:8px;">
+                  <div>
+                    <h3 style="margin:0; font-size:1rem; font-weight:800; color:var(--text-strong);">
+                      Banner / Carrossel de Imagens da Página Inicial
+                    </h3>
+                    <span style="font-size:0.8rem; color:var(--text-muted);">
+                      Envie de <strong>1 a 10 imagens</strong> (recomendado 1920&times;600 px ou proporção 16:5). Com <strong>1 imagem</strong> ela fica estática; com <strong>2 a 10</strong> vira carrossel automático.
+                    </span>
+                  </div>
+                  <span class="bag-badge" id="homeBannerCountBadge">0 / 10</span>
+                </div>
+
+                <div id="homeBannerModeInfo" class="alert-banner alert-info" style="margin-bottom:10px; font-size:0.82rem;">
+                  Nenhuma imagem cadastrada ainda — o site exibe o banner institucional limpo padrão.
+                </div>
+
+                <div class="admin-banner-toolbar">
+                  <label class="check-pill" style="font-size:0.84rem;">
+                    <input type="checkbox" id="setShowHomeBanner" checked>
+                    <span>Exibir banner de imagens na página inicial</span>
+                  </label>
+
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <label for="setHomeBannerIntervalMs" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Troca automática:</label>
+                    <select id="setHomeBannerIntervalMs" class="select-input" style="width:auto; padding:6px 10px; font-size:0.82rem;">
+                      <option value="3000">3 segundos</option>
+                      <option value="4000">4 segundos</option>
+                      <option value="5000" selected>5 segundos (padrão)</option>
+                      <option value="6000">6 segundos</option>
+                      <option value="8000">8 segundos</option>
+                      <option value="10000">10 segundos</option>
+                      <option value="12000">12 segundos</option>
+                    </select>
+
+                    <label class="btn btn-primary btn-sm" style="margin:0; cursor:pointer;" id="homeBannerUploadBtnLabel">
+                      + Enviar Imagem(ns)
+                      <input type="file" id="homeBannerMultiUpload" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple style="display:none;">
+                    </label>
+                    <button type="button" id="addHomeBannerUrlBtn" class="btn btn-outline btn-sm">+ Adicionar por URL</button>
+                  </div>
+                </div>
+
+                <div id="homeBannerEditorList" class="home-banner-editor-list"></div>
+
+                <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                  <button type="submit" class="btn btn-primary btn-sm">Salvar Carrossel e Aparência</button>
+                </div>
+              </div>
+
+              <div class="form-section-title">Identidade da Marca &amp; Tema</div>
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="setStoreName">Nome da Marca / Loja</label>
+                  <input type="text" id="setStoreName" class="text-input" required>
+                </div>
+                <div class="field-group">
+                  <label for="setStoreTagline">Subtítulo no Cabeçalho e Rodapé</label>
+                  <input type="text" id="setStoreTagline" class="text-input">
+                </div>
+                <div class="field-group">
+                  <label for="setDefaultTheme">Tema Padrão para Novos Visitantes</label>
+                  <select id="setDefaultTheme" class="select-input">
+                    <option value="light">Tema Claro (padrão)</option>
+                    <option value="dark">Tema Escuro (Dark Mode)</option>
+                    <option value="auto">Automático (segue o dispositivo)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-section-title">Faixa de Aviso Superior &amp; Banner Institucional Padrão (quando sem imagens)</div>
+              <div class="filter-checks">
+                <label class="check-pill">
+                  <input type="checkbox" id="setShowAnnouncement">
+                  <span>Exibir barra de aviso no topo</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" id="setShowHero">
+                  <span>Exibir banner institucional padrão quando não houver imagens no carrossel</span>
+                </label>
+              </div>
+
+              <div class="field-group">
+                <label for="setAnnouncementText">Texto da Barra de Aviso Superior</label>
+                <input type="text" id="setAnnouncementText" class="text-input">
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="setHeroKicker">Etiqueta Institucional</label>
+                  <input type="text" id="setHeroKicker" class="text-input">
+                </div>
+                <div class="field-group">
+                  <label for="setHeroTitlePrefix">Título Principal</label>
+                  <input type="text" id="setHeroTitlePrefix" class="text-input">
+                </div>
+                <div class="field-group">
+                  <label for="setHeroTitleHighlight">Destaque do Título</label>
+                  <input type="text" id="setHeroTitleHighlight" class="text-input">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="setHeroSubtitle">Subtítulo Institucional</label>
+                <textarea id="setHeroSubtitle" class="obs-textarea" style="min-height:66px;"></textarea>
+              </div>
+
+              <div class="form-section-title">Rodapé &amp; Informações Institucionais</div>
+              <div class="field-group">
+                <label for="setFooterDesc">Descrição Institucional no Rodapé</label>
+                <textarea id="setFooterDesc" class="obs-textarea" style="min-height:66px;"></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="setBusinessHours">Horário de Atendimento</label>
+                  <input type="text" id="setBusinessHours" class="text-input" placeholder="Ex.: Seg a Sex • 08h às 18h">
+                </div>
+                <div class="field-group">
+                  <label for="setCityRegion">Região / Abrangência</label>
+                  <input type="text" id="setCityRegion" class="text-input" placeholder="Ex.: Campinas e Região • Envio para todo o Brasil">
+                </div>
+                <div class="field-group">
+                  <label for="setInstagram">Instagram (opcional — @usuario ou URL)</label>
+                  <input type="text" id="setInstagram" class="text-input" placeholder="Ex.: @suamarca">
+                </div>
+                <div class="field-group">
+                  <label for="setEmail">E-mail Comercial (opcional)</label>
+                  <input type="email" id="setEmail" class="text-input" placeholder="Ex.: contato@suamarca.com.br">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="setSiteUrl">URL Oficial do Site (para o botão "Ver no Site" no PDF — opcional)</label>
+                <input type="url" id="setSiteUrl" class="text-input" placeholder="Automático pelo endereço atual (ex.: https://gomesgrafica.discloud.app)">
+              </div>
+
+              <div class="form-section-title">Dados Jurídicos &amp; LGPD (Decreto do E-Commerce nº 7.962/2013 e Lei nº 13.709/2018)</div>
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="setCompanyLegalName">Razão Social da Empresa</label>
+                  <input type="text" id="setCompanyLegalName" class="text-input" placeholder="Ex.: Gomes Gráfica e Brindes Ltda">
+                </div>
+                <div class="field-group">
+                  <label for="setCompanyCnpj">CNPJ</label>
+                  <input type="text" id="setCompanyCnpj" class="text-input" placeholder="Ex.: 00.000.000/0001-00">
+                </div>
+                <div class="field-group">
+                  <label for="setCompanyAddress">Endereço Físico Comercial (exigido pelo Decreto 7.962/2013)</label>
+                  <input type="text" id="setCompanyAddress" class="text-input" placeholder="Ex.: Rua Exemplo, 123 — Centro — Cidade/UF — CEP 00000-000">
+                </div>
+                <div class="field-group">
+                  <label for="setDpoEmail">E-mail do Encarregado de Dados (DPO / LGPD)</label>
+                  <input type="email" id="setDpoEmail" class="text-input" placeholder="Ex.: privacidade@suamarca.com.br (se vazio, usa o e-mail comercial)">
+                </div>
+              </div>
+
+              <div class="form-section-title">Perguntas Frequentes (FAQ) na Página Inicial</div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <label class="check-pill">
+                  <input type="checkbox" id="setShowFaq" checked>
+                  <span>Exibir bloco de Perguntas Frequentes antes do rodapé</span>
+                </label>
+                <button type="button" id="addFaqItemBtn" class="btn btn-outline btn-sm">+ Adicionar Pergunta</button>
+              </div>
+              <div id="faqEditorList"></div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary">Salvar Alterações Visuais, Carrossel e FAQ</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ABA 5: SINCRONIZAÇÃO API XBZ
+             ================================================================ -->
+        <div class="admin-panel-view" id="tabViewSync">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2>Controle de Sincronização — API XBZ</h2>
+              <button type="button" id="triggerSyncBtn" class="btn btn-primary btn-sm">Sincronizar XBZ Agora</button>
+            </div>
+            <p style="margin:0 0 16px; color:var(--text-muted); font-size:0.9rem;">
+              O catálogo XBZ é sincronizado automaticamente pelo servidor às <strong>06:00, 11:00, 15:00 e 19:00 (horário de Brasília)</strong>, preservando sempre o último cache em caso de instabilidade da API e bloqueando novas chamadas ao atingir a margem interna de segurança (<strong>10 de 12 acessos/dia</strong>).
+            </p>
+            <div id="syncDetailsBox" class="alert-banner alert-info" style="margin-bottom:0;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Pré-visualização do Catálogo PDF -->
+  <div class="pdf-preview-modal" id="pdfPreviewModal" role="dialog" aria-modal="true" aria-label="Pré-visualização do Catálogo PDF">
+    <div class="pdf-preview-dialog">
+      <div class="pdf-preview-bar">
+        <strong id="pdfPreviewTitle">Pré-visualização do Catálogo PDF</strong>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="pdfPreviewDownloadBtn" href="#" download="catalogo.pdf" class="btn btn-primary btn-sm">Baixar PDF</a>
+          <a id="pdfPreviewNewTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.2);">Abrir em Nova Aba</a>
+          <button type="button" id="pdfPreviewCloseBtn" class="drawer-close-btn" aria-label="Fechar pré-visualização">&times;</button>
+        </div>
+      </div>
+      <iframe id="pdfPreviewFrame" class="pdf-preview-frame" title="Pré-visualização do catálogo em PDF"></iframe>
+    </div>
+  </div>
+
+  <script src="/js/shared.js?v=18" defer></script>
+  <script src="/js/admin-pdf.js?v=14" defer></script>
+  <script src="/js/admin-radar.js?v=14" defer></script>
+  <script src="/js/admin.js?v=15" defer></script>
+</body>
+</html>

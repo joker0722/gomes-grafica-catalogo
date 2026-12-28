@@ -1,0 +1,404 @@
+[
+  {
+    "codigo": "PROP-001",
+    "origem": "proprio",
+    "nome": "Kit Boas-Vindas Corporativo Personalizado",
+    "descricao": "Kit completo de onboarding corporativo montado sob medida com caixa rígida personalizada com berço de espuma. Contém garrafa térmica inox 500ml, caderno capa dura A5 e caneta metálica, todos personalizados com a identidade visual da sua empresa.",
+    "categoria": "Kits Corporativos",
+    "subcategoria": "Kits Onboarding & Boas-Vindas",
+    "pontaDeEstoque": false,
+    "destaque": true,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/kit-boas-vindas.svg",
+    "dimensoes": {
+      "peso": 890,
+      "altura": 9.5,
+      "largura": 28,
+      "profundidade": 22
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-001-PRETO",
+        "codigoXbz": "PROP-001",
+        "cor": "Preto",
+        "corSecundaria": "Acabamento Fosco",
+        "imagem": "/img/proprios/kit-boas-vindas.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-001-AZUL",
+        "codigoXbz": "PROP-001",
+        "cor": "Azul Royal",
+        "corSecundaria": "Acabamento Fosco",
+        "imagem": "/img/proprios/kit-boas-vindas-azul.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-001-BRANCO",
+        "codigoXbz": "PROP-001",
+        "cor": "Branco",
+        "corSecundaria": "Acabamento Premium",
+        "imagem": "/img/proprios/kit-boas-vindas-branco.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Kits Corporativos",
+    "especificacoes": {
+      "material": "Caixa rígida revestida + aço inox + capa dura",
+      "acabamento": "Berço interno em espuma sob medida + fechamento imantado",
+      "impressao": "Gravação a laser + silk / UV na caixa",
+      "medidas": "28 x 22 x 9,5 cm (personalizável)",
+      "prazo": "7 a 10 dias úteis",
+      "unidade": "kit",
+      "qtdMinima": 10
+    }
+  },
+  {
+    "codigo": "PROP-002",
+    "origem": "proprio",
+    "nome": "Wind Banner Personalizado 2,5m Completo com Base",
+    "descricao": "Wind Banner dupla face em tecido poliéster de alta resistência com impressão sublimática em cores vibrantes. Ideal para ações promocionais, eventos externos, feiras, pontos de venda e fachada de lojas. Acompanha haste flexível em fibra e base plástica preenchível.",
+    "categoria": "Comunicação Visual",
+    "subcategoria": "Wind Banners & Bandeiras",
+    "pontaDeEstoque": false,
+    "destaque": true,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/wind-banner.svg",
+    "dimensoes": {
+      "peso": 2800,
+      "altura": 250,
+      "largura": 65,
+      "profundidade": 35
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-002-FACA",
+        "codigoXbz": "PROP-002",
+        "cor": "Personalizado",
+        "corSecundaria": "Modelo Faca / Pena",
+        "imagem": "/img/proprios/wind-banner.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-002-GOTA",
+        "codigoXbz": "PROP-002",
+        "cor": "Colorido",
+        "corSecundaria": "Modelo Gota / Vela",
+        "imagem": "/img/proprios/wind-banner.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Comunicação Visual",
+    "especificacoes": {
+      "material": "Tecido poliéster microperfurado + haste em fibra + base PEAD",
+      "acabamento": "Costura dupla reforçada + bolsa de transporte opcional",
+      "impressao": "Sublimação digital dupla face em alta definição",
+      "medidas": "2,5m x 65cm (também sob consulta em 2m e 3m)",
+      "prazo": "3 a 5 dias úteis",
+      "unidade": "un.",
+      "qtdMinima": 1
+    }
+  },
+  {
+    "codigo": "PROP-003",
+    "origem": "proprio",
+    "nome": "Banner Lona 440g Personalizado com Bastão e Ilhós",
+    "descricao": "Banner promocional impresso em lona frontlight 440g com alta definição digital 1440dpi e tintas eco-solventes resistentes ao sol e à chuva. Acabamento reforçado com bastão de madeira, ponteiras plásticas e cordão para pendurar ou ilhós metálicos.",
+    "categoria": "Comunicação Visual",
+    "subcategoria": "Banners & Faixas",
+    "pontaDeEstoque": false,
+    "destaque": false,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/banner-lona.svg",
+    "dimensoes": {
+      "peso": 650,
+      "altura": 120,
+      "largura": 80,
+      "profundidade": null
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-003-80X120",
+        "codigoXbz": "PROP-003",
+        "cor": "Personalizado",
+        "corSecundaria": "80x120 cm (Bastão)",
+        "imagem": "/img/proprios/banner-lona.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-003-100X150",
+        "codigoXbz": "PROP-003",
+        "cor": "Branco",
+        "corSecundaria": "100x150 cm (Ilhós)",
+        "imagem": "/img/proprios/banner-lona.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Comunicação Visual",
+    "especificacoes": {
+      "material": "Lona Frontlight 440g (fosca ou brilho)",
+      "acabamento": "Bastão + ponteira + cordão ou solda eletrônica com ilhós",
+      "impressao": "Digital Eco-Solvente 1440dpi",
+      "medidas": "80x120 cm, 100x150 cm ou sob medida",
+      "prazo": "2 a 4 dias úteis",
+      "unidade": "un.",
+      "qtdMinima": 1
+    }
+  },
+  {
+    "codigo": "PROP-004",
+    "origem": "proprio",
+    "nome": "Kit Executivo Café & Anotações com Caixa Rígida",
+    "descricao": "Presente corporativo de alto impacto visual para clientes VIP, diretoria e convenções. Inclui copo térmico inox com tampa vedante, caderneta revestida em couro sintético e caneta executiva com gravação a laser.",
+    "categoria": "Kits Corporativos",
+    "subcategoria": "Kits VIP & Diretoria",
+    "pontaDeEstoque": false,
+    "destaque": true,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/kit-executivo.svg",
+    "dimensoes": {
+      "peso": 740,
+      "altura": 9,
+      "largura": 26,
+      "profundidade": 21
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-004-PRETO",
+        "codigoXbz": "PROP-004",
+        "cor": "Preto",
+        "corSecundaria": "Caixa Preta",
+        "imagem": "/img/proprios/kit-executivo.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-004-GRAFITE",
+        "codigoXbz": "PROP-004",
+        "cor": "Grafite",
+        "corSecundaria": "Caixa Cinza Chumbo",
+        "imagem": "/img/proprios/kit-executivo.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Kits Corporativos",
+    "especificacoes": {
+      "material": "Aço inox parede dupla + couro sintético + caixa rígida",
+      "acabamento": "Berço interno personalizado + fita cetim opcional",
+      "impressao": "Gravação a laser permanente",
+      "medidas": "26 x 21 x 9 cm",
+      "prazo": "7 a 10 dias úteis",
+      "unidade": "kit",
+      "qtdMinima": 10
+    }
+  },
+  {
+    "codigo": "PROP-005",
+    "origem": "proprio",
+    "nome": "Cartão de Visita Couchê 300g com Verniz Localizado",
+    "descricao": "Cartões de visita corporativos em papel couchê 300g com laminação fosca frente e verso e aplicação de verniz UV localizado para destacar sua logomarca. Acabamento premium de alta durabilidade.",
+    "categoria": "Impressos Gráficos",
+    "subcategoria": "Papelaria Corporativa",
+    "pontaDeEstoque": false,
+    "destaque": false,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/cartao-visita.svg",
+    "dimensoes": {
+      "peso": 1200,
+      "altura": 5,
+      "largura": 9,
+      "profundidade": null
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-005-4X4",
+        "codigoXbz": "PROP-005",
+        "cor": "Colorido",
+        "corSecundaria": "4x4 Cores + Verniz Localizado",
+        "imagem": "/img/proprios/cartao-visita.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Impressos Gráficos",
+    "especificacoes": {
+      "material": "Papel Couchê 300g",
+      "acabamento": "Laminação fosca BOPP + Verniz UV localizado",
+      "impressao": "Offset 4x4 cores (frente e verso)",
+      "medidas": "9 x 5 cm",
+      "prazo": "5 a 7 dias úteis",
+      "unidade": "un.",
+      "qtdMinima": 500
+    }
+  },
+  {
+    "codigo": "PROP-006",
+    "origem": "proprio",
+    "nome": "Adesivo Vinil Recorte Eletrônico Personalizado",
+    "descricao": "Adesivos promocionais em vinil autoadesivo à prova d'água com recorte eletrônico no formato exato da sua logo ou arte. Excelente aderência para brindes, embalagens, notebooks, vitrines e kits corporativos.",
+    "categoria": "Comunicação Visual",
+    "subcategoria": "Adesivos & Rótulos",
+    "pontaDeEstoque": true,
+    "destaque": false,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/adesivo-vinil.svg",
+    "dimensoes": {
+      "peso": 150,
+      "altura": 10,
+      "largura": 10,
+      "profundidade": null
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-006-BRILHO",
+        "codigoXbz": "PROP-006",
+        "cor": "Branco",
+        "corSecundaria": "Vinil Brilho",
+        "imagem": "/img/proprios/adesivo-vinil.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-006-FOSCO",
+        "codigoXbz": "PROP-006",
+        "cor": "Preto",
+        "corSecundaria": "Vinil Fosco",
+        "imagem": "/img/proprios/adesivo-vinil.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-006-TRANSP",
+        "codigoXbz": "PROP-006",
+        "cor": "Transparente",
+        "corSecundaria": "Vinil Cristal",
+        "imagem": "/img/proprios/adesivo-vinil.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Comunicação Visual",
+    "especificacoes": {
+      "material": "Vinil adesivo polimérico à prova d'água",
+      "acabamento": "Meio-corte / recorte eletrônico especial",
+      "impressao": "Digital UV / Eco-Solvente alta resolução",
+      "medidas": "Sob medida (cartelas ou unidades)",
+      "prazo": "2 a 4 dias úteis",
+      "unidade": "un.",
+      "qtdMinima": 50
+    }
+  },
+  {
+    "codigo": "PROP-007",
+    "origem": "proprio",
+    "nome": "Placa de Sinalização ACM / PVC Expandido com Espaçadores",
+    "descricao": "Placa corporativa sob medida para recepção, fachadas internas e externas ou sinalização de ambientes. Produzida em ACM ou PVC expandido com acabamento em impressão UV direta ou vinil laminado e opção de espaçadores em aço inox.",
+    "categoria": "Comunicação Visual",
+    "subcategoria": "Placas & Sinalização",
+    "pontaDeEstoque": false,
+    "destaque": true,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/placa-acm.svg",
+    "dimensoes": {
+      "peso": 950,
+      "altura": 40,
+      "largura": 60,
+      "profundidade": 0.5
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-007-ACM",
+        "codigoXbz": "PROP-007",
+        "cor": "Preto",
+        "corSecundaria": "ACM 3mm + Espaçadores Inox",
+        "imagem": "/img/proprios/placa-acm.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-007-PVC",
+        "codigoXbz": "PROP-007",
+        "cor": "Branco",
+        "corSecundaria": "PVC Expandido 3mm",
+        "imagem": "/img/proprios/placa-acm.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Comunicação Visual",
+    "especificacoes": {
+      "material": "ACM 3mm ou PVC Expandido 3mm / 5mm",
+      "acabamento": "Corte CNC + fita VHB ou 4 espaçadores inox",
+      "impressao": "Impressão UV direta ou adesivo vinil laminado",
+      "medidas": "40x60 cm, 60x90 cm ou sob medida",
+      "prazo": "4 a 6 dias úteis",
+      "unidade": "un.",
+      "qtdMinima": 1
+    }
+  },
+  {
+    "codigo": "PROP-008",
+    "origem": "proprio",
+    "nome": "Camiseta Corporativa Algodão 30.1 Personalizada",
+    "descricao": "Camiseta promocional e uniforme corporativo em malha 100% algodão fio 30.1 penteado com modelagem confortável e excelente acabamento de gola. Personalização sob medida em DTF, Silk Screen ou Bordado no peito e costas.",
+    "categoria": "Vestuário e Uniformes",
+    "subcategoria": "Camisetas & Uniformes",
+    "pontaDeEstoque": false,
+    "destaque": false,
+    "emEstoque": true,
+    "imagemPrincipal": "/img/proprios/camiseta-corp.svg",
+    "dimensoes": {
+      "peso": 190,
+      "altura": null,
+      "largura": null,
+      "profundidade": null
+    },
+    "variacoes": [
+      {
+        "sku": "PROP-008-PRETO",
+        "codigoXbz": "PROP-008",
+        "cor": "Preto",
+        "corSecundaria": "Algodão 30.1",
+        "imagem": "/img/proprios/camiseta-corp.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-008-AZUL",
+        "codigoXbz": "PROP-008",
+        "cor": "Azul Royal",
+        "corSecundaria": "Algodão 30.1",
+        "imagem": "/img/proprios/camiseta-corp.svg",
+        "emEstoque": true,
+        "reposicao": null
+      },
+      {
+        "sku": "PROP-008-BRANCO",
+        "codigoXbz": "PROP-008",
+        "cor": "Branco",
+        "corSecundaria": "Algodão 30.1",
+        "imagem": "/img/proprios/camiseta-corp.svg",
+        "emEstoque": true,
+        "reposicao": null
+      }
+    ],
+    "area": "Vestuário e Uniformes",
+    "especificacoes": {
+      "material": "100% Algodão Fio 30.1 Penteado (ou Dry-Fit sob consulta)",
+      "acabamento": "Reforço ombro a ombro • Tamanhos P ao GG / XG",
+      "impressao": "Silk Screen, DTF Full Color ou Bordado",
+      "medidas": "Grade completa P, M, G, GG, XG",
+      "prazo": "7 a 12 dias úteis",
+      "unidade": "un.",
+      "qtdMinima": 15
+    }
+  }
+]

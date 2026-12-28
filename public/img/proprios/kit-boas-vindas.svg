@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1D5CFF"/>
+      <stop offset="50%" stop-color="#8B2CF5"/>
+      <stop offset="100%" stop-color="#00A8E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <!-- Caixa Rigida Preta -->
+  <rect x="75" y="130" width="450" height="330" rx="22" fill="#0F172A" stroke="#1E293B" stroke-width="6"/>
+  <rect x="95" y="150" width="410" height="290" rx="14" fill="#1E293B"/>
+  <!-- Garrafa Termica Preta -->
+  <rect x="135" y="195" width="76" height="205" rx="18" fill="#0B1120" stroke="#334155" stroke-width="3"/>
+  <rect x="149" y="170" width="48" height="30" rx="8" fill="#475569"/>
+  <rect x="145" y="265" width="56" height="6" rx="3" fill="url(#accent)"/>
+  <!-- Caderno A5 Preto -->
+  <rect x="240" y="185" width="160" height="215" rx="12" fill="#0B1120" stroke="#334155" stroke-width="3"/>
+  <rect x="378" y="185" width="10" height="215" fill="#8B2CF5"/>
+  <rect x="268" y="255" width="84" height="10" rx="5" fill="#1D5CFF"/>
+  <rect x="282" y="275" width="56" height="6" rx="3" fill="#64748B"/>
+  <!-- Caneta Metalica -->
+  <rect x="435" y="200" width="22" height="185" rx="11" fill="#0B1120" stroke="#475569" stroke-width="2.5"/>
+  <rect x="439" y="220" width="5" height="48" rx="2.5" fill="#B8E61E"/>
+  <polygon points="436,385 456,385 446,408" fill="#94A3B8"/>
+  <!-- Badge -->
+  <rect x="190" y="492" width="220" height="36" rx="18" fill="#8B2CF5"/>
+  <text x="300" y="515" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">KIT BOAS-VINDAS • PRETO</text>
+</svg>
